@@ -1,0 +1,11 @@
+prefix=/home/feiyu/tpc_c_cplusplus/lycium/usr/OpenCC/arm64-v8a
+exec_prefix=${prefix}
+libdir=/home/feiyu/tpc_c_cplusplus/lycium/usr/OpenCC/arm64-v8a/lib
+includedir=/home/feiyu/tpc_c_cplusplus/lycium/usr/OpenCC/arm64-v8a/include
+
+Name: opencc
+Description: Open Chinese Convert
+Version: 1.1.9
+Requires:
+Libs: -L${libdir} -lopencc
+Cflags: -I${includedir}/opencc

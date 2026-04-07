@@ -1,0 +1,11 @@
+prefix=/home/feiyu/tpc_c_cplusplus/lycium/usr/glog/armeabi-v7a
+exec_prefix=/home/feiyu/tpc_c_cplusplus/lycium/usr/glog/armeabi-v7a/bin
+libdir=/home/feiyu/tpc_c_cplusplus/lycium/usr/glog/armeabi-v7a/lib
+includedir=/home/feiyu/tpc_c_cplusplus/lycium/usr/glog/armeabi-v7a/include
+
+Name: libglog
+Description: Google Log (glog) C++ logging framework
+Version: 0.6.0
+Libs: -L${libdir} -lglog
+Libs.private: -lpthread -lgflags
+Cflags: -I${includedir}

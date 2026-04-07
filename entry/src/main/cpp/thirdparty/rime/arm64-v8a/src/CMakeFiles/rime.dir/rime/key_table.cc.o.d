@@ -1,0 +1,21 @@
+src/CMakeFiles/rime.dir/rime/key_table.cc.o: \
+  /home/feiyu/tpc_c_cplusplus/thirdparty/rime/librime-1.13.0/src/rime/key_table.cc \
+  /home/feiyu/linux/native/llvm/bin/../include/libcxx-ohos/include/c++/v1/stddef.h \
+  /home/feiyu/linux/native/llvm/bin/../include/libcxx-ohos/include/c++/v1/__config \
+  /home/feiyu/linux/native/llvm/bin/../include/libcxx-ohos/include/c++/v1/__config_site \
+  /home/feiyu/linux/native/sysroot/usr/include/features.h \
+  /home/feiyu/linux/native/llvm/lib/clang/15.0.4/include/stddef.h \
+  /home/feiyu/linux/native/llvm/lib/clang/15.0.4/include/__stddef_max_align_t.h \
+  /home/feiyu/linux/native/llvm/bin/../include/libcxx-ohos/include/c++/v1/string.h \
+  /home/feiyu/linux/native/sysroot/usr/include/string.h \
+  /home/feiyu/linux/native/sysroot/usr/include/aarch64-linux-ohos/bits/alltypes.h \
+  /home/feiyu/linux/native/sysroot/usr/include/strings.h \
+  /home/feiyu/linux/native/sysroot/usr/include/fortify/string.h \
+  /home/feiyu/linux/native/sysroot/usr/include/fortify/fortify.h \
+  /home/feiyu/tpc_c_cplusplus/thirdparty/rime/librime-1.13.0/include/X11/keysym.h \
+  /home/feiyu/tpc_c_cplusplus/thirdparty/rime/librime-1.13.0/include/X11/keysymdef.h \
+  /home/feiyu/tpc_c_cplusplus/thirdparty/rime/librime-1.13.0/src/rime_api.h \
+  /home/feiyu/linux/native/llvm/bin/../include/libcxx-ohos/include/c++/v1/stdint.h \
+  /home/feiyu/linux/native/llvm/lib/clang/15.0.4/include/stdint.h \
+  /home/feiyu/linux/native/sysroot/usr/include/stdint.h \
+  /home/feiyu/linux/native/sysroot/usr/include/aarch64-linux-ohos/bits/stdint.h
