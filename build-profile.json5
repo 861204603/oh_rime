@@ -5,13 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "certpath": "/Users/sunfeiyu/.ohos/config/default_MyApplication6_gJq2JfsjfjJg0YvBmNu-vojs_2NtHP5c5upkfaAhPPw=.cer",
+          "certpath": "C:\\Users\\86120\\.ohos\\config\\default_oh_rime_lorgNmfoGhacxlMdha4EcgcEb8CpT6PBZj7GwuzQlLY=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001BD0E546DE79569FA34DC2119DFE3D037EE7760A67097B6F4F106CD882F88E01A42B92F0CCFBEDD3",
-          "profile": "/Users/sunfeiyu/.ohos/config/default_MyApplication6_gJq2JfsjfjJg0YvBmNu-vojs_2NtHP5c5upkfaAhPPw=.p7b",
+          "keyPassword": "0000001B40695513FF3CBEA7C470729B4692C6D4BCA2C1E6DC829AC99E97ACDDEF37994C57CE64970927F5",
+          "profile": "C:\\Users\\86120\\.ohos\\config\\default_oh_rime_lorgNmfoGhacxlMdha4EcgcEb8CpT6PBZj7GwuzQlLY=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "/Users/sunfeiyu/.ohos/config/default_MyApplication6_gJq2JfsjfjJg0YvBmNu-vojs_2NtHP5c5upkfaAhPPw=.p12",
-          "storePassword": "0000001BC3898861BBEDCC5FF491895E3785DF0CA7EF92ECC85A0A7F50C34D79BA80AE7FF2D528BBE100A3"
+          "storeFile": "C:\\Users\\86120\\.ohos\\config\\default_oh_rime_lorgNmfoGhacxlMdha4EcgcEb8CpT6PBZj7GwuzQlLY=.p12",
+          "storePassword": "0000001BB9804B03311EBFA2CD7B675EB3F9FA6C8FF1AE22A43645730306E4620B389A5DE23D77BC535214"
         }
       }
     ],
