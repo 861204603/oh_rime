@@ -14,9 +14,8 @@
 namespace {
 
 constexpr const char *RIME_ROOT = "/data/storage/el2/base/haps/entry/files/rime";
-constexpr const char *RIME_BUILD_DIR = "/data/storage/el2/base/haps/entry/files/rime/build";
-constexpr const char *RIME_LOG_DIR = "/data/storage/el2/base/haps/entry/files/rime/log";
-constexpr const char *RIME_USER_DIR = "/data/storage/el2/base/haps/entry/files/rime/user_data";
+constexpr const char *RIME_LOG_DIR = "/data/storage/el2/base/haps/entry/files/log";
+constexpr const char *RIME_USER_DIR = "/data/storage/el2/base/haps/entry/files/user_data";
 constexpr const char *TEST_SCHEMA_ID = "luna_pinyin";
 
 void MyRimeNotificationHandler(void *context, RimeSessionId session_id, const char *type, const char *value) {
@@ -50,10 +49,11 @@ void PrintRimeStatus(const RimeApi *api, RimeSessionId sessionId) {
     if (status.schema_name) {
         OH_LOG_INFO(LOG_APP, "[RIME] schema_name=%{public}s", status.schema_name);
     }
-    api->free_status(&status);
+    // api->free_status(&status);
 }
 
 void RunRimeSmokeTest() {
+    static RIME_MODULE_LIST(default_modules, "default");
     RimeApi *api = rime_get_api();
     if (!api) {
         OH_LOG_ERROR(LOG_APP, "[RIME] rime_get_api failed");
@@ -63,30 +63,24 @@ void RunRimeSmokeTest() {
     OH_LOG_INFO(LOG_APP, "========== RIME smoke test begin ==========");
     OH_LOG_INFO(LOG_APP, "[RIME] version=%{public}s", api->get_version());
 
-    RimeTraits traits;
+    RimeTraits traits={0};
     RIME_STRUCT_INIT(RimeTraits, traits);
     traits.app_name = "rime.oh.demo";
-    traits.shared_data_dir = RIME_ROOT;
-    traits.user_data_dir = RIME_USER_DIR;
-    traits.staging_dir = RIME_BUILD_DIR;
-    traits.log_dir = RIME_LOG_DIR;
-    traits.prebuilt_data_dir = RIME_ROOT;
+    traits.shared_data_dir = "/data/storage/el2/base/haps/entry/files/share_data";
+    traits.user_data_dir = "/data/storage/el2/base/haps/entry/files/user_data";
+    traits.log_dir = "/data/storage/el2/base/haps/entry/files/log";
+
     traits.distribution_name = "rime";
-    traits.distribution_code_name = "rime_demo";
+    traits.distribution_code_name = "rime";
     traits.distribution_version = "1.0";
-    traits.modules = nullptr;
+
+    traits.modules = default_modules;
+
 
     api->setup(&traits);
     api->set_notification_handler(MyRimeNotificationHandler, nullptr);
     api->initialize(&traits);
-
-    if (api->start_maintenance(True)) {
-        OH_LOG_INFO(LOG_APP, "[RIME] waiting maintenance thread");
-        api->join_maintenance_thread();
-    } else {
-        OH_LOG_INFO(LOG_APP, "[RIME] maintenance skipped or already up to date");
-    }
-
+    api->start_maintenance(true);
     while (api->is_maintenance_mode()) {
         usleep(100000);
     }
@@ -116,13 +110,22 @@ void RunRimeSmokeTest() {
 
     api->set_option(session, "ascii_mode", False);
 
-    api->process_key(session, 'n', 0);
-    api->process_key(session, 'i', 0);
+    api->process_key(session,'n',0);
     PrintRimeStatus(api, session);
+
+//    if (!api->simulate_key_sequence(session, "ni")) {
+//        OH_LOG_ERROR(LOG_APP, "simulate_key_sequence failed");
+//    }
+
 
     RimeContext context;
     RIME_STRUCT_INIT(RimeContext, context);
+
     if (api->get_context(session, &context)) {
+        OH_LOG_INFO(LOG_APP, "[RIME] candidates=%{public}d", context.menu.num_candidates);
+    }
+    if (api->get_context(session, &context)) {
+
         const char *preedit = context.composition.preedit ? context.composition.preedit : "null";
         OH_LOG_INFO(LOG_APP, "[RIME] preedit=%{public}s candidates=%{public}d", preedit, context.menu.num_candidates);
 

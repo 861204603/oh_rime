@@ -1,8 +1,7 @@
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import testNapi from 'libentry.so';
-import { fileIo, ReadOptions } from '@kit.CoreFileKit';
-import { resourceManager } from '@kit.LocalizationKit';
-import { BusinessError, zlib } from '@kit.BasicServicesKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
 const DOMAIN = 0x0000;
@@ -15,27 +14,27 @@ struct Index {
 
   aboutToAppear(): void {
     try {
-      let srcPath = this.context.resourceDir + '/rime/';
+      let srcPath = this.context.resourceDir + '/share_data';
       console.log(`destPath:${srcPath}`)
-      let destPath = this.context.filesDir + '/rime/';
+      let destPath = this.context.filesDir ;
+      let userPath = this.context.filesDir + '/user_data';
       console.log(`destPath:${destPath}`)
       // 判断文件夹是否存在
       if (!fileIo.accessSync(destPath)) {
         fileIo.mkdirSync(destPath);
       }
-      fileIo.mkdirSync(this.context.filesDir+'/rime/user_data')
-      fileIo.mkdirSync(this.context.filesDir+'/rime/staging')
-      fileIo.mkdirSync(this.context.filesDir+'/rime/prebuilt_data')
-      fileIo.mkdirSync(this.context.filesDir+'/rime/log')
-      fileIo.mkdirSync(this.context.filesDir+'/rime/build')
-     fileIo.copyDirSync(srcPath, destPath, 0);
+      // if (!fileIo.accessSync(userPath)) {
+      //   fileIo.mkdirSync(userPath);
+      // }
+      fileIo.mkdirSync(this.context.filesDir + '/log')
+      fileIo.copyDirSync(srcPath, destPath, 0);
     } catch (error) {
       let err: BusinessError = error as BusinessError;
       console.error(`copy directory failed with error message: ${JSON.stringify(err)}`);
     }
 
     this.message = 'Welcome';
-     hilog.info(DOMAIN, 'testTag', 'Test NAPI 2 + 3 = %{public}d', testNapi.add(2, 3));
+    hilog.info(DOMAIN, 'testTag', 'Test NAPI 2 + 3 = %{public}d', testNapi.add(2, 3));
   }
 
   build() {
@@ -56,8 +55,8 @@ struct Index {
               if (!fileIo.accessSync(destPath)) {
                 fileIo.mkdirSync(destPath);
               }
-              fileIo.mkdirSync(this.context.filesDir+'/rime/user_data')
-              fileIo.mkdirSync(this.context.filesDir+'/rime/staging')
+              fileIo.mkdirSync(this.context.filesDir + '/rime/user_data')
+              fileIo.mkdirSync(this.context.filesDir + '/rime/staging')
               fileIo.copyDirSync(srcPath, destPath, 0);
             } catch (error) {
               let err: BusinessError = error as BusinessError;
