@@ -15,27 +15,25 @@ struct Index {
 
   aboutToAppear(): void {
     try {
-      let srcPath = this.context.resourceDir + '/rime/';
-      console.log(`destPath:${srcPath}`)
-      let destPath = this.context.filesDir + '/rime/';
-      console.log(`destPath:${destPath}`)
-      // 判断文件夹是否存在
-      if (!fileIo.accessSync(destPath)) {
+      let srcPath = this.context.resourceDir + '/share_data';
+      console.log(`stcPath:${srcPath}`)
+
+      let destPath = this.context.filesDir;
+      if(!fileIo.accessSync(destPath)){
         fileIo.mkdirSync(destPath);
       }
-      fileIo.mkdirSync(this.context.filesDir+'/rime/user_data')
-      fileIo.mkdirSync(this.context.filesDir+'/rime/staging')
-      fileIo.mkdirSync(this.context.filesDir+'/rime/prebuilt_data')
-      fileIo.mkdirSync(this.context.filesDir+'/rime/log')
-      fileIo.mkdirSync(this.context.filesDir+'/rime/build')
-     fileIo.copyDirSync(srcPath, destPath, 0);
+
+      console.log(`destPath:${destPath}`)
+      fileIo.mkdirSync(this.context.filesDir + '/user_data');
+      fileIo.mkdirSync(this.context.filesDir + '/rime_log');
+      fileIo.copyDirSync(srcPath, destPath, 0);
     } catch (error) {
       let err: BusinessError = error as BusinessError;
       console.error(`copy directory failed with error message: ${JSON.stringify(err)}`);
     }
 
     this.message = 'Welcome';
-     hilog.info(DOMAIN, 'testTag', 'Test NAPI 2 + 3 = %{public}d', testNapi.add(2, 3));
+    hilog.info(DOMAIN, 'testTag', 'Test NAPI 2 + 3 = %{public}d', testNapi.add(2, 3));
   }
 
   build() {
@@ -56,8 +54,8 @@ struct Index {
               if (!fileIo.accessSync(destPath)) {
                 fileIo.mkdirSync(destPath);
               }
-              fileIo.mkdirSync(this.context.filesDir+'/rime/user_data')
-              fileIo.mkdirSync(this.context.filesDir+'/rime/staging')
+              fileIo.mkdirSync(this.context.filesDir + '/rime/user_data')
+              fileIo.mkdirSync(this.context.filesDir + '/rime/staging')
               fileIo.copyDirSync(srcPath, destPath, 0);
             } catch (error) {
               let err: BusinessError = error as BusinessError;
