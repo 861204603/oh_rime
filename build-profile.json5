@@ -5,13 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "certpath": "C:\\Users\\86120\\.ohos\\config\\default_oh_rime_lorgNmfoGhacxlMdha4EcgcEb8CpT6PBZj7GwuzQlLY=.cer",
+          "certpath": "/Users/sunfeiyu/.ohos/config/default_MyApplication6_gJq2JfsjfjJg0YvBmNu-vojs_2NtHP5c5upkfaAhPPw=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001BD2FCB71EB7A1EE42865EDE3F57DC6A7A3CFA716F00720B0D3E74BF79B8E8128BB6BA65569412E4",
-          "profile": "C:\\Users\\86120\\.ohos\\config\\default_oh_rime_lorgNmfoGhacxlMdha4EcgcEb8CpT6PBZj7GwuzQlLY=.p7b",
+          "keyPassword": "0000001B2B943CD986E9C0CA05B797B4D16E0C60A70B2A65190FA62F403257C353F66242312D491D3CA8DB",
+          "profile": "/Users/sunfeiyu/.ohos/config/default_MyApplication6_gJq2JfsjfjJg0YvBmNu-vojs_2NtHP5c5upkfaAhPPw=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\86120\\.ohos\\config\\default_oh_rime_lorgNmfoGhacxlMdha4EcgcEb8CpT6PBZj7GwuzQlLY=.p12",
-          "storePassword": "0000001B2C7E470AEB8DB6A121E0338A4C850575636C9A237B6B58DDCF03BB5C07A40355A4CE1D2A6D11B5"
+          "storeFile": "/Users/sunfeiyu/.ohos/config/default_MyApplication6_gJq2JfsjfjJg0YvBmNu-vojs_2NtHP5c5upkfaAhPPw=.p12",
+          "storePassword": "0000001B58BF72CB822D4FC4D813B94D688057FB53D2B65070D9DBF43B801394288FB0BFBA2CCA02F63D23"
         }
       }
     ],
@@ -19,8 +19,8 @@
       {
         "name": "default",
         "signingConfig": "default",
-        "targetSdkVersion": "5.0.5(17)",
-        "compatibleSdkVersion": "5.0.0(12)",
+
+        "compatibleSdkVersion": "6.0.0(20)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {
